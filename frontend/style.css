@@ -1,4 +1,3 @@
-/* Defining color variables for the dark theme */
 :root {
     --background: #1A1B2F;
     --card-bg: #222442;
@@ -31,7 +30,6 @@ body {
     transition: background-color 0.3s ease, color 0.3s ease;
 }
 
-/* Scrollbar Styling for WebKit Browsers (Chrome, Safari, Edge) */
 ::-webkit-scrollbar {
     width: 8px;
 }
@@ -48,16 +46,10 @@ body {
     background-color: var(--accent);
 }
 
-/* Scrollbar Styling for Firefox */
-* {
-    scrollbar-width: thin;
-    scrollbar-color: var(--border-color) var(--card-bg);
-}
-
 
 .dashboard-container {
     display: grid;
-    grid-template-columns: 1fr 300px; /* Main content | Sidebar */
+    grid-template-columns: 1fr 300px;
     grid-template-rows: auto 1fr 35%;
     grid-template-areas:
         "header header"

@@ -46,7 +46,7 @@ Para executar este projeto em sua máquina, siga os passos abaixo:
 
 1.  **Clone o repositório:**
     ```bash
-    git clone [https://github.com/SEU_USUARIO/NOME_DO_SEU_REPO.git](https://github.com/SEU_USUARIO/NOME_DO_SEU_REPO.git)
+    git clone https://github.com/vitornoms1/Dashboard.git
     cd crypto-dashboard
     ```
 
