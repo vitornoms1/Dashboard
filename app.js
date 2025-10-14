@@ -68,11 +68,13 @@ document.addEventListener('DOMContentLoaded', () => {
      */
     async function fetchMarketChartData(coinId, days) {
         try {
-            const response = await fetch(`http://localhost:3001/api/coins/${coinId}/market_chart?days=${days}`);
+            // <<-- ALTERADO: URL aponta diretamente para a API do CoinGecko.
+            const response = await fetch(`https://api.coingecko.com/api/v3/coins/${coinId}/market_chart?vs_currency=usd&days=${days}`);
             if (!response.ok) {
                 throw new Error(`Failed to fetch chart data: ${response.statusText}`);
             }
-            return await response.json();
+            const data = await response.json();
+            return data.prices; // <<-- ALTERADO: Retorna a propriedade "prices" do objeto de resposta.
         } catch (error) {
             console.error('Error in fetchMarketChartData:', error);
             mainChartContainer.innerHTML = `<p style="color: var(--red);">Could not load chart data.</p>`;
@@ -297,7 +299,8 @@ document.addEventListener('DOMContentLoaded', () => {
         loadingOverlay.classList.remove('hidden');
 
         try {
-            const response = await fetch('http://localhost:3001/api/coins');
+            // <<-- ALTERADO: URL aponta diretamente para a API do CoinGecko.
+            const response = await fetch('https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&order=market_cap_desc&per_page=20&page=1&sparkline=true');
             if (!response.ok) throw new Error('Network response was not ok');
             allCoinsData = await response.json();
             
