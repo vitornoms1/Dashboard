@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CryptoDash</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+</head>
+<body>
+
+    <div id="loading-overlay" class="hidden">
+        <div class="spinner"></div>
+    </div>
+
+    <div class="dashboard-container">
+        <header class="header">
+            <div class="header-logo">
+                <i class="ph-fill ph-rocket"></i>
+                <h1>CryptoDash</h1>
+            </div>
+            <div class="header-search">
+                <i class="ph ph-magnifying-glass"></i>
+                <input type="text" placeholder="Search coin...">
+            </div>
+            <div class="header-actions">
+                <i id="theme-toggle-btn" class="ph ph-sun"></i>
+                <i class="ph ph-gear"></i>
+            </div>
+        </header>
+
+        <main class="main-content">
+            <section class="featured-card">
+                <div class="featured-card-header">
+                    <div id="featured-coin-info">
+                        <h2>Select a Coin</h2>
+                        <p>--</p>
+                    </div>
+
+                    <div class="chart-controls">
+                        <button data-days="7" class="active">7D</button>
+                        <button data-days="30">30D</button>
+                        <button data-days="90">90D</button>
+                        <button data-days="365">1Y</button>
+                    </div>
+
+                    <div id="featured-coin-price">
+                        <h1>$0.00</h1>
+                        <span>--</span>
+                    </div>
+                </div>
+
+                <div id="main-chart-container">
+                    <div id="main-chart"></div>
+                </div>
+
+            </section>
+        </main>
+
+        <aside class="sidebar" id="top-movers-list">
+            <h3>Top Movers</h3>
+            </aside>
+
+        <footer class="coin-list">
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Coin</th>
+                            <th>Price</th>
+                            <th>24h Change</th>
+                            <th>Market Cap</th>
+                            <th>Last 7 Days</th>
+                        </tr>
+                    </thead>
+                    <tbody id="coins-body">
+                        </tbody>
+                </table>
+            </div>
+        </footer>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/apexcharts"></script>
+    
+    <script src="app.js"></script>
+</body>
+</html>
